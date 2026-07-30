@@ -7,10 +7,20 @@
 ## Challenge 1 - Welcome Message
 
 ### Evidence
-<!-- ![Challenge evidence](images/challenge1.png) -->
+![Challenge evidence](images/challenge1.png)
 
 ### Description
-Briefly explain:
+To solve this challenge, we implemented three classes: the first one is the Challenge1 class, which has a main method that creates a List<Student> object called students with all the necessary data, creates a WelcomeMessage object (with the same name) that receives the student list, and finally executes the printMessage method to show the output.
+
+The second class is Student, which stores the student's name, email, age, and semester. To access this information, we use the getter methods built into the class.
+
+The last class is called WelcomeMessage. As mentioned before, this class receives a List<Student> object, and to print the output we implemented the printMessage method. This method uses a stream, and with the help of map() and a lambda expression, we extract the information from each Student object in the list, using the getters from the Student class to concatenate each student's data. To join the first and second student's information into a single message, we use collect() together with Collectors.joining(), separating them with a line break (\n).
+
+Regarding the division of work, we decided to split the six challenges into two groups of three: Juan Guillermo solved the first three challenges, and Miguel solved the other three.
+
+Since this was the first push to the repository, we didn't encounter any merge conflicts.
+
+
 - What was implemented.
 - How the work was divided.
 - Which Git operations were used.
