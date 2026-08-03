@@ -4,10 +4,13 @@ public class ParallelRace {
     public static void main(String[] args) {
     List<Integer> numbers = List.of(4, 9, 15, 7, 18, 21, 10, 5);
     LargestNumber largest = new LargestNumber(numbers);
-    System.out.println(largest.getLargestNumber());
+    int maxValue = largest.getLargestNumber();
 
-    Results result = Results.combineResults(numbers);
-    System.out.println("Max: " + result.maxNum + ", Min: " + result.minNum + ", Count: " + result.countElements);
+    CheckMaxValueMultipleOf2 check = new CheckMaxValueMultipleOf2(maxValue);
+    boolean isMultiple = check.isMaxValueMultipleOf2();
+
+    System.out.println("Max: " + maxValue);
+    System.out.println("Is multiple of 2: " + isMultiple);
     }
 }
 
@@ -28,6 +31,18 @@ class LargestNumber{
 
 }
 
+class CheckMaxValueMultipleOf2{
+    private int largestNumber;
+
+    public CheckMaxValueMultipleOf2(int largestNumber){
+        this.largestNumber = largestNumber;
+    }
+
+    public boolean isMaxValueMultipleOf2(){
+        return (largestNumber % 2 == 0) ? true : false;
+    }
+}
+
 class Results{
     int maxNum;
     int minNum;
@@ -44,8 +59,11 @@ class Results{
         int maxNum = largestNumber.getLargestNumber();
         int minNum = 0;
         int countElements = 0;
+
+        CheckMaxValueMultipleOf2 check = new CheckMaxValueMultipleOf2(maxNum);
+        boolean isMaxMultipleOf2 = check.isMaxValueMultipleOf2();
         
-        return new Results(maxNum, minNum, countElements);
+        return new Results(maxNum, minNum, countElements, isMaxMultipleOf2);
 
     }
 
